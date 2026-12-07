@@ -34,8 +34,17 @@ def testy(typ):
         test1.warunki_zbieznosci()
         test1.porownaj(war_stopu = 1)
     elif typ == 7:
-        # tutaj mozna zrealizowac zadania
-        pass
+        # Zadanie 1 - czesc 1: testy wstepne
+        z1 = zadanie1.Zadanie1()
+        z1.testy()
+        
+        # Zadanie 1 - czesc 2: pelny eksperyment dla N = 12 wartosci eps
+        z1.badaj_zbieznosc()
+        
+        # Zadanie 2: warunki zbieznosci i porownanie metod
+        z2 = zadanie2.Zadanie2()
+        z2.warunki_zbieznosci()
+        z2.porownaj()
     
 if __name__ == '__main__':
-    testy(1)
+    testy(7)
