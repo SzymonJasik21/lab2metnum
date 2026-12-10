@@ -22,29 +22,20 @@ def testy(typ):
         test4 = zadanie.Zadanie()
         test4.testy()
     elif typ == 5:
-        # realizacja przykladowego zadania - sprawdzamy wplyw skali wektora
-        # poczatkowego na zbieznosc metody iteracji prostej
-        # przeprowadzamy eksperyment
-        test5 = zadanie.Zadanie()
-        test5.badaj_zbieznosc(epsilon = 1e-10)
-    elif typ == 6:
-        # porownanie metod bisekcji, stycznych i siecznych
-        # poczatkowo wybieramy duzy przedzial
-        test1 = przyklad1.Przyklad1(typ = 1)
-        test1.warunki_zbieznosci()
-        test1.porownaj(war_stopu = 1)
-    elif typ == 7:
-        # Zadanie 1 - czesc 1: testy wstepne
         z1 = zadanie1.Zadanie1()
         z1.testy()
-        
-        # Zadanie 1 - czesc 2: pelny eksperyment dla N = 12 wartosci eps
+
+    elif typ == 6:
+        z1 = zadanie1.Zadanie1()
         z1.badaj_zbieznosc()
-        
-        # Zadanie 2: warunki zbieznosci i porownanie metod
+
+    elif typ == 7:
         z2 = zadanie2.Zadanie2()
         z2.warunki_zbieznosci()
+
+    elif typ == 8:
+        z2 = zadanie2.Zadanie2()
         z2.porownaj()
     
 if __name__ == '__main__':
-    testy(7)
+    testy(5)

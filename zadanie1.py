@@ -23,34 +23,26 @@ class Zadanie1:
         test1.przygotuj()
         u1.wypisz_normy_macierzy(macierz = test1.D)
         
-        # Dwie przykladowe wartosci parametru eps
-        eps1 = 1e-3
-        eps2 = 1e-12
-        
-        iter1 = test1.iteruj_roznica(eps = eps1, norma = self.norma, wyswietlaj = 0)
-        seria1 = test1.normy.copy()
-        niedokl1 = test1.sprawdz_rozwiazanie(self.norma)
-        
-        iter2 = test1.iteruj_roznica(eps = eps2, norma = self.norma, wyswietlaj = 0)
-        seria2 = test1.normy.copy()
-        niedokl2 = test1.sprawdz_rozwiazanie(self.norma)
-        
-        print(f"Dla eps = {eps1:.0e} -> liczba iteracji: {iter1}, niedokladnosc: {niedokl1:.6e}")
-        print(f"Dla eps = {eps2:.0e} -> liczba iteracji: {iter2}, niedokladnosc: {niedokl2:.6e}")
-        
+        testowe_eps = [1e-1, 1e-3, 1e-8, 1e-12, 1e-16]
+        serie = {}
+        for e in testowe_eps:
+            it = test1.iteruj_roznica(eps = e, norma = self.norma, wyswietlaj = 0)
+            niedokl = test1.sprawdz_rozwiazanie(self.norma)
+            serie[e] = test1.normy.copy()
+            print(f"Test wstepny eps = {e:.0e} -> iteracje: {it}, niedokladnosc: {niedokl:.6e}")
+            
         wykres_test = wykresy1.Wykresy()
         wykres_test.badaj_zbieznosc(
-            tytul = "Zbieznosc norm przyblizen dla roznych wartosci eps",
+            tytul = "Zbieznosc norm przyblizen dla skrajnych wartosci eps",
             opis_OY = "Norma przyblizenia ||X||_2",
-            dane1 = seria1,
-            opis1 = f"eps = {eps1:.0e}",
-            dane2 = seria2,
-            opis2 = f"eps = {eps2:.0e}"
+            dane1 = serie[1e-3],
+            opis1 = "eps = 1e-03",
+            dane2 = serie[1e-12],
+            opis2 = "eps = 1e-12"
         )
         
     def badaj_zbieznosc(self):
         """Badam zbieznosc metody iteracji prostej dla N = 12 wartosci parametru eps"""
-        # N = 12 wartosci parametru eps zmienianych w skali logarytmicznej
         param = [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10, 1e-11, 1e-12]
         
         u1 = uklad.Uklad(wymiar = self.n)
@@ -87,13 +79,11 @@ class Zadanie1:
             sr_liczba_iteracji.append(liczba_iteracji / self.k)
             sr_niedokladnosc.append(niedokladnosc / self.k)
             
-        # Wypisanie tabeli wynikow do raportu
         print("eps \t\t ||D||_2 \t Sr. iteracji \t Sr. niedokladnosc")
         print("-" * 68)
         for i in range(len(param)):
             print(f"{param[i]:.0e} \t\t {sr_norma_macierzy[i]:.6f} \t {sr_liczba_iteracji[i]:.2f} \t\t {sr_niedokladnosc[i]:.6e}")
             
-        # Wykres zaleznosci sredniej liczby iteracji od parametru eps
         plt.figure(facecolor = "white")
         plt.semilogx(param, sr_liczba_iteracji, "ro-")
         plt.title("Zaleznosc sredniej liczby iteracji od parametru eps")
